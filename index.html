@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPERNOVA | Data Center Tycoon</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <h1>SUPERNOVA</h1>
+        <p>DATA CENTER TYCOON</p>
+    </div>
+
+    <div class="header-buttons">
+        <button id="saveBtn">저장</button>
+        <button id="pauseBtn">일시정지</button>
+        <button id="settingsBtn">설정</button>
+    </div>
+</header>
+
+<main class="dashboard">
+
+    <!-- 목표 진행률 -->
+    <section class="panel goal-panel">
+        <h2>MISSION : 100 MILLION</h2>
+        <p>1억 건의 데이터를 처리하세요.</p>
+
+        <div class="goal-number">
+            <span id="totalData">0</span>
+            / 100,000,000
+        </div>
+
+        <div class="progress-bar">
+            <div id="goalProgress"></div>
+        </div>
+
+        <p id="goalPercent">0.0000%</p>
+    </section>
+
+    <!-- 주요 통계 -->
+    <section class="stats-grid">
+
+        <article class="stat-card">
+            <h3>보유 자금</h3>
+            <strong id="money">0 G</strong>
+        </article>
+
+        <article class="stat-card">
+            <h3>현재 레벨</h3>
+            <strong id="level">Lv. 1</strong>
+        </article>
+
+        <article class="stat-card">
+            <h3>수동 처리량</h3>
+            <strong id="clickPower">1 / click</strong>
+        </article>
+
+        <article class="stat-card">
+            <h3>자동 처리량</h3>
+            <strong id="autoPower">0 / sec</strong>
+        </article>
+
+        <article class="stat-card">
+            <h3>전력 사용량</h3>
+            <strong id="power">0 / 100 W</strong>
+        </article>
+
+        <article class="stat-card">
+            <h3>서버 온도</h3>
+            <strong id="temperature">25°C</strong>
+        </article>
+
+        <article class="stat-card">
+            <h3>보안 수준</h3>
+            <strong id="security">Lv. 0</strong>
+        </article>
+
+        <article class="stat-card">
+            <h3>플레이 시간</h3>
+            <strong id="playTime">00:00:00</strong>
+        </article>
+
+    </section>
+
+    <div class="game-layout">
+
+        <!-- 데이터센터 -->
+        <section class="panel center-panel">
+            <h2>MY DATA CENTER</h2>
+
+            <div id="serverRoom" class="server-room">
+                <div class="computer">
+                    <div class="computer-screen">
+                        SYSTEM ONLINE
+                    </div>
+                    <div class="computer-base"></div>
+                </div>
+
+                <p id="facilityName">개인용 컴퓨터</p>
+            </div>
+
+            <button id="processBtn" class="process-btn">
+                데이터 처리 +1
+            </button>
+
+            <p class="control-guide">
+                마우스 클릭 또는 SPACE 키
+            </p>
+
+            <div class="xp-section">
+                <h3>경험치</h3>
+                <p id="xpText">0 / 100 XP</p>
+
+                <div class="progress-bar">
+                    <div id="xpProgress"></div>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span id="gameStatus">시스템 정상</span>
+            </div>
+        </section>
+
+        <!-- 관리 메뉴 -->
+        <section class="panel management-panel">
+            <h2>INFRASTRUCTURE</h2>
+
+            <nav class="tabs">
+                <button class="tab active" data-tab="servers">
+                    서버
+                </button>
+
+                <button class="tab" data-tab="research">
+                    연구소
+                </button>
+
+                <button class="tab" data-tab="power">
+                    전력
+                </button>
+
+                <button class="tab" data-tab="cooling">
+                    냉각
+                </button>
+
+                <button class="tab" data-tab="security">
+                    보안
+                </button>
+
+                <button class="tab" data-tab="missions">
+                    미션
+                </button>
+
+                <button class="tab" data-tab="achievements">
+                    업적
+                </button>
+
+                <button class="tab" data-tab="statistics">
+                    통계
+                </button>
+            </nav>
+
+            <div id="shopContent">
+                <article class="shop-item">
+                    <div>
+                        <h3>CPU 업그레이드</h3>
+                        <p>수동 처리량 증가</p>
+                    </div>
+                    <button id="cpuUpgradeBtn">
+                        50 G
+                    </button>
+                </article>
+
+                <article class="shop-item">
+                    <div>
+                        <h3>Linux 서버</h3>
+                        <p>자동 데이터 처리 시작</p>
+                    </div>
+                    <button id="serverBuyBtn">
+                        100 G
+                    </button>
+                </article>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 이벤트 로그 -->
+    <section class="panel log-panel">
+        <h2>SYSTEM LOG</h2>
+        <div id="eventLog" aria-live="polite">
+            <p>[SYSTEM] SUPERNOVA 시스템 시작</p>
+            <p>[INFO] 데이터센터 운영 준비 완료</p>
+        </div>
+    </section>
+
+</main>
+
+<!-- 사용자 설정 -->
+<dialog id="settingsDialog">
+    <h2>게임 설정</h2>
+
+    <label>
+        <input type="checkbox" id="muteOption">
+        효과음 끄기
+    </label>
+
+    <label>
+        <input type="checkbox" id="motionOption">
+        움직임 줄이기
+    </label>
+
+    <button id="testModeBtn">과제 검증 모드</button>
+    <button id="resetBtn">새 게임 시작</button>
+    <button id="closeSettingsBtn">닫기</button>
+</dialog>
+
+<!-- 게임 결과 -->
+<dialog id="resultDialog">
+    <h2 id="resultTitle">게임 결과</h2>
+    <p id="resultMessage"></p>
+    <button id="restartBtn">다시 시작</button>
+    <button id="prestigeBtn">환생</button>
+    <button id="closeResultBtn">닫기</button>
+</dialog>
+
+<footer>
+    <p>SUPERNOVA INDUSTRIES | Data Center Tycoon v1.0</p>
+    <p id="saveStatus">자동 저장 대기 중</p>
+</footer>
+
+<script src="config.js"></script>
+<script src="storage.js"></script>
+<script src="game.js"></script>
+
+</body>
+</html>

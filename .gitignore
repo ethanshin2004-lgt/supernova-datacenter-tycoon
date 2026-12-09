@@ -1,0 +1,28 @@
+# Environment variables
+.env
+.env.*
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+
+# IDE settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Local test results
+coverage/
