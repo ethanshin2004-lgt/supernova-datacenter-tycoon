@@ -22,7 +22,8 @@ const STORAGE = {
 
         if (
             !Number.isFinite(record.savedAt) ||
-            record.savedAt <= 0
+            record.savedAt <= 0 ||
+            record.savedAt > Date.now()
         ) {
             return false;
         }
